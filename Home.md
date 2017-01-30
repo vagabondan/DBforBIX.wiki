@@ -19,10 +19,7 @@ DBforBix is the DB monitoring tool for Zabbix. It works like an active **Zabbix 
 ## Configuration milestones
 1. Create new Proxy in Zabbix Web interface for DBforBix, e.g. name it DBforBix.
 2. Choose server and location on filesystem (BASE DIRECTORY) where dbforbix_run_XXX.jar has to be placed. 
-3. Manually create inside BASE DIRECTORY (for reference convenience let's name it in Unix shell variables way as $BASEDIR):<br>
-3.1. Subdirectory **conf** where main local DBforBix configuration file have to be placed [config.properties](https://github.com/vagabondan/DBforBIX/blob/master/conf/config.properties.sample) (take it from [conf repo subdir](https://github.com/vagabondan/DBforBIX/tree/master/conf)). Local configuration file is used basically for hiding the user/passwords of DB accounts from Zabbix Web interface and defining of Zabbix Servers instances.<br>
-3.2 Subdirectory **items** where [param.dtd](https://github.com/vagabondan/DBforBIX/blob/master/items/param.dtd) file have to be placed (take it from [items repo subdir](https://github.com/vagabondan/DBforBIX/tree/master/items)). It is used for XML parse got from Zabbix Server configuration (kept from DBforBix project).<br>
-3.3 Log4j configuration: log4j.properties, see example below
+3. Copy [db4bix dist](https://github.com/vagabondan/DBforBIX/tree/master/dist/db4bix) to $BASEDIR
 4. Edit configuration files $BASEDIR/log4j.properties and $BASEDIR/conf/config.properties:<br>
 4.1 $BASEDIR/log4j.properties controls [log4j logger subsystem](https://logging.apache.org/log4j/1.2/manual.html)<br>
 4.2 In $BASEDIR/conf/config.properties you have to define: <br>
@@ -31,7 +28,7 @@ DBforBix is the DB monitoring tool for Zabbix. It works like an active **Zabbix 
 4.2.3 Zabbix Proxy name, in accordance with p.1 - DBforBix (ZabbixServer.Zabbix1.ProxyName). It should be the same as you created in Zabbix Web Interface.<br>
 4.2.4 List of predefined DB names, which you will describe later in this file and declare in Zabbix Web Interface as value of host/template macro {$DSN} (ZabbixServer.Zabbix1.DBList=MYSQLDB1,ORADB1). Here we name DBs MYSQLDB1 and ORADB1 for example. You can choose any other name you want. You may create any longer list of databases.<br>
 4.2.5 Define each database that you have included in DB list above: see examples for MySQL, Oracle DBs<br>
-5. Import templates for MySQL and Oracle DB types to your Zabbix Server through Zabbix Web interface
+5. Import templates for [MySQL](https://github.com/vagabondan/DBforBIX/blob/master/template/zbx_proxy_templates_mysql.xml) and/or [Oracle](https://github.com/vagabondan/DBforBIX/blob/master/template/zbx_proxy_templates_oracle.xml) DB types to your Zabbix Server through Zabbix Web interface
 6. Create hosts in Zabbix Web interface each representing DBs that you want to monitor and apply templates imported in previous paragraph in accordance with their database types (MySQL, or Oracle). You can name hosts whenever you want. They are not important for identifying DBs. Important is to define that theese **hosts have to be monitored via Zabbix Proxy DBforBix**.
 7. Define macro {$DSN} in each created host. The macro value should be one from the DBList (ZabbixServer.Zabbix1.DBList=MYSQLDB1,ORADB1) defined earlier in local configuration file for this Zabbix instance.
 8. That's all. Run DBforBix from $BASEDIR with the following command:
