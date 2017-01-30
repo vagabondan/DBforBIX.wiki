@@ -18,9 +18,9 @@ DBforBix is the DB monitoring tool for Zabbix. It works like an active **Zabbix 
 
 ## Configuration milestones
 1. Create new Proxy in Zabbix Web interface for DBforBix, e.g. name it DBforBix.
-2. Choose server and location on filesystem where DBforBix are to be placed. It will be BASE DIRECTORY for DBforBix, where main dbforbix_run.jar has to be placed. 
-3. Unpack db4bix-1.3-alpha.zip there to create files and subdirectories, or manually create in BASE DIRECTORY (for reference convenience let's name it in Unix shell variables way as $BASEDIR):
-4. Subdirectory **conf** where main local DB4bix configuration file have to be placed config.properties (take it from db4bix-1.3-alpha.zip). Local configuration file is used basically for hiding the user/passwords of DB accounts from Zabbix Web interface and defining of Zabbix Servers instances.
+2. Choose server and location on filesystem (BASE DIRECTORY) where dbforbix_run_XXX.jar has to be placed. 
+3. Manually create inside BASE DIRECTORY (for reference convenience let's name it in Unix shell variables way as $BASEDIR):
+3.1. Subdirectory **conf** where main local DB4bix configuration file have to be placed config.properties (take it from conf repo subdir). Local configuration file is used basically for hiding the user/passwords of DB accounts from Zabbix Web interface and defining of Zabbix Servers instances.
 5. Subdirectory **items** where param.dtd file have to be placed (take it from db4bix-1.3-alpha.zip). It is used for XML parse got from Zabbix Server configuration (kept from DBforBix project).
 6. Log4j configuration: log4j.properties (take it from db4bix-1.3-alpha.zip)
 7. Edit configuration files $BASEDIR/log4j.properties and $BASEDIR/conf/config.properties:
