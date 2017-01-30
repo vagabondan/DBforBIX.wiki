@@ -1,16 +1,15 @@
-# Welcome to DB4bix wiki!
-DB4bix is the DB monitoring tool for Zabbix. It works like an active **Zabbix Proxy** by getting configuration from Zabbix Server and sending the results back.<br>
-It was initially based on [DBforBix by SmartMarmot](http://www.smartmarmot.com/product/dbforbix/) and forked from version [2.1-beta from sourceforge](https://sourceforge.net/projects/dbforbix/files/?source=navbar). But I've decided to move it on separate project since many changes were made on sources and the main idea is the closest integration with Zabbix Web interface. I very appreciate previous author contribution and tend to keep his Author tags unchanged where it's possible.<br>
-## Key features/aims of DB4bix
-1. Closest integration with Zabbix Web interface. You can control DB monitoring with DB4bix just like it were ordinary Zabbix Proxy.
-2. As a consequence of p.1, DB4bix updates its configuration and behaviour on the fly.
-3. DB4bix supports Low Level Discovery.
-4. DB4bix supports multirow and multicolumn selects from databases. This feature greatly improves effeciency of DB monitoring.
-5. DB4bix understands and resolves Host/Templates macros (i.e. {$DSN}, {$ANY_OTHER_STUFF}, etc.)
-6. DB4bix checks hosts statuses and stop monitoring for disabled hosts and start for enabled.
-7. DB4bix process nodata events by returning default configurable values.
-8. DB4bix is able to monitor as many different DB types as JDBC technology can, but tested only on MySQL and Oracle DBs for now.
-9. One instance of DB4bix can handle several different Zabbix Servers with different hosts/items configurations at a time, i.e. it can be a Zabbix Proxy for multiple Zabbix Servers.
+# Welcome to DBforBix wiki!
+DBforBix is the DB monitoring tool for Zabbix. It works like an active **Zabbix Proxy** by getting configuration from Zabbix Server and sending the results back.<br>
+## Key features/aims of DBforBix
+1. Closest integration with Zabbix Web interface. You can control DB monitoring with DBforBix just like it were ordinary Zabbix Proxy.
+2. As a consequence of p.1, DBforBix updates its configuration and behaviour on the fly.
+3. DBforBix supports Low Level Discovery.
+4. DBforBix supports multirow and multicolumn selects from databases. This feature greatly improves effeciency of DB monitoring.
+5. DBforBix understands and resolves Host/Templates macros (i.e. {$DSN}, {$ANY_OTHER_STUFF}, etc.)
+6. DBforBix checks hosts statuses and stop monitoring for disabled hosts and start for enabled.
+7. DBforBix process nodata events by returning default configurable values.
+8. DBforBix is able to monitor as many different DB types as JDBC technology can, but tested only on MySQL and Oracle DBs for now.
+9. One instance of DBforBix can handle several different Zabbix Servers with different hosts/items configurations at a time, i.e. it can be a Zabbix Proxy for multiple Zabbix Servers.
 
 ## Known drawbacks
 1. Not all useful fields in Zabbix items Web Interface are used, e.g. "Update interval". 
@@ -18,8 +17,8 @@ It was initially based on [DBforBix by SmartMarmot](http://www.smartmarmot.com/p
 3. Symbols ">" and "<" in SQL queries should be converted to HTML equivalents `&gt;` and `&lt;`.
 
 ## Configuration milestones
-1. Create new Proxy in Zabbix Web interface for DB4bix, e.g. name it DB4bix.
-2. Choose server and location on filesystem where DB4bix are to be placed. It will be BASE DIRECTORY for DB4bix, where main dbforbix_run.jar has to be placed. 
+1. Create new Proxy in Zabbix Web interface for DBforBix, e.g. name it DBforBix.
+2. Choose server and location on filesystem where DBforBix are to be placed. It will be BASE DIRECTORY for DBforBix, where main dbforbix_run.jar has to be placed. 
 3. Unpack db4bix-1.3-alpha.zip there to create files and subdirectories, or manually create in BASE DIRECTORY (for reference convenience let's name it in Unix shell variables way as $BASEDIR):
 4. Subdirectory **conf** where main local DB4bix configuration file have to be placed config.properties (take it from db4bix-1.3-alpha.zip). Local configuration file is used basically for hiding the user/passwords of DB accounts from Zabbix Web interface and defining of Zabbix Servers instances.
 5. Subdirectory **items** where param.dtd file have to be placed (take it from db4bix-1.3-alpha.zip). It is used for XML parse got from Zabbix Server configuration (kept from DBforBix project).
