@@ -20,9 +20,9 @@ DBforBix is the DB monitoring tool for Zabbix. It works like an active **Zabbix 
 1. Create new Proxy in Zabbix Web interface for DBforBix, e.g. name it DBforBix.
 2. Choose server and location on filesystem (BASE DIRECTORY) where dbforbix_run_XXX.jar has to be placed. 
 3. Manually create inside BASE DIRECTORY (for reference convenience let's name it in Unix shell variables way as $BASEDIR):<br>
-3.1. Subdirectory **conf** where main local DB4bix configuration file have to be placed config.properties (take it from conf repo subdir). Local configuration file is used basically for hiding the user/passwords of DB accounts from Zabbix Web interface and defining of Zabbix Servers instances.<br>
-3.2 Subdirectory **items** where param.dtd file have to be placed (take it from db4bix-1.3-alpha.zip). It is used for XML parse got from Zabbix Server configuration (kept from DBforBix project).<br>
-3.3 Log4j configuration: log4j.properties (take it from db4bix-1.3-alpha.zip)
+3.1. Subdirectory **conf** where main local DB4bix configuration file have to be placed [config.properties](https://github.com/vagabondan/DBforBIX/blob/master/conf/config.properties.sample) (take it from [conf repo subdir](https://github.com/vagabondan/DBforBIX/tree/master/conf)). Local configuration file is used basically for hiding the user/passwords of DB accounts from Zabbix Web interface and defining of Zabbix Servers instances.<br>
+3.2 Subdirectory **items** where [param.dtd](https://github.com/vagabondan/DBforBIX/blob/master/items/param.dtd) file have to be placed (take it from [items repo subdir](https://github.com/vagabondan/DBforBIX/tree/master/items)). It is used for XML parse got from Zabbix Server configuration (kept from DBforBix project).<br>
+3.3 Log4j configuration: log4j.properties, see example below
 4. Edit configuration files $BASEDIR/log4j.properties and $BASEDIR/conf/config.properties:
 5. $BASEDIR/log4j.properties controls [log4j logger subsystem](https://logging.apache.org/log4j/1.2/manual.html)
 6. In $BASEDIR/conf/config.properties you have to define: 
