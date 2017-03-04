@@ -19,7 +19,7 @@ DBforBix is the DB monitoring tool for Zabbix. It works like an active **Zabbix 
 ## Configuration milestones
 1. Create new Proxy in Zabbix Web interface for DBforBix, e.g. name it DBforBix.
 2. Choose server and location on filesystem (BASE DIRECTORY) where dbforbix_run_XXX.jar has to be placed. 
-3. Copy [db4bix dist](https://github.com/vagabondan/DBforBIX/tree/master/dist/db4bix) to $BASEDIR
+3. Copy [db4bix dist](https://github.com/vagabondan/DBforBIX/tree/master/dist) to $BASEDIR
 4. Edit configuration files $BASEDIR/log4j.properties and $BASEDIR/conf/config.properties:<br>
 4.1 $BASEDIR/log4j.properties controls [log4j logger subsystem](https://logging.apache.org/log4j/1.2/manual.html)<br>
 4.2 In $BASEDIR/conf/config.properties you have to define: <br>
