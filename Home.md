@@ -14,7 +14,6 @@ DBforBix is the DB monitoring tool for Zabbix. It works like an active **Zabbix 
 ## Known drawbacks
 1. Not all useful fields in Zabbix items Web Interface are used, e.g. "Update interval". 
 2. Main configuration is situated in "SQL query field" of "Database monitor" item type in XML format which is not very convenient for humans.
-3. Symbols ">" and "<" in SQL queries should be converted to HTML equivalents `&gt;` and `&lt;`.
 
 ## Configuration milestones
 1. Create new Proxy in Zabbix Web interface for DBforBix, e.g. name it DBforBix.
