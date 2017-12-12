@@ -1,7 +1,7 @@
 # Described below is the logic of DBforBix.
 
-1. Being started DBforBix finds file **config.properties** (_local config_) in _$BASEDIR/conf_ directory and reads it. Example of configuration file you'll find [here](https://github.com/vagabondan/DBforBIX/blob/master/dist/conf/config.properties). File **config.properties** only describes for DBforBix how to get connected to Zabbix Servers and appropriate Databases that are to be monitored. Yes, **it contains credentials (login/passwords for DB monitoring users/schemas)** and hence should be kept in safe. It has no any SQL statements which are fully moved to Zabbix Web interface and should be configured through Zabbix Web interface only.
-2. DBforBix connects as Zabbix Proxy to Zabbix Servers described in _local config_. It uses Zabbix Proxy names defined there. Let's suppose you've defined **DBforBIX.Proxy.1** as its proxy name. You also should define exactly this name in appropriate Zabbix Web Interface as new Zabbix Proxy name and attach several hosts to it. _Hosts monitored through DBforBix represent Database Management Systems Instances (or Database instances or just Databases)_. The use of separate host for separate DB instance is a really good start to go.
+1. Being started DBforBix finds file **config.properties** ([_local config_](https://github.com/vagabondan/DBforBIX/blob/master/dist/conf/config.properties)) in _$BASEDIR/conf_ directory and reads it. Example of configuration file you'll find [here](https://github.com/vagabondan/DBforBIX/blob/master/dist/conf/config.properties). File [**config.properties**](https://github.com/vagabondan/DBforBIX/blob/master/dist/conf/config.properties) only describes for DBforBix how to get connected to Zabbix Servers and appropriate Databases that are to be monitored. Yes, **it contains credentials (login/passwords for DB monitoring users/schemas)** and hence should be kept in safe. It has no any SQL statements which are fully moved to Zabbix Web interface and should be configured through Zabbix Web interface only.
+2. DBforBix connects as Zabbix Proxy to Zabbix Servers described in [_local config_](https://github.com/vagabondan/DBforBIX/blob/master/dist/conf/config.properties). It uses Zabbix Proxy names defined there. Let's suppose you've defined **DBforBIX.Proxy.1** as its proxy name. You also should define exactly this name in appropriate Zabbix Web Interface as new Zabbix Proxy name and attach several hosts to it. _Hosts monitored through DBforBix represent Database Management Systems Instances (or Database instances or just Databases)_. The use of separate host for separate DB instance is a really good start to go.
 3. DBforBix requests full info about all hosts configured to be monitored through it (attached to appropriate Zabbix Proxy name, **DBforBIX.Proxy.1** in our example).
 4. Having received its configuration, DBforBix should identify where its SQL requests configuration is. To do so, DBforBix finds items with special suffix in keys. <br>
 4.1. This suffix should be defined in **config.properties**. Use the following syntax<br>
@@ -15,7 +15,7 @@ where<br>
 `.*DBforBIX.config[<someid>,{$DSN}]`<br>
 where <br>
 `<someid>` - some identifier (whatever you want), <br>
-`{$DSN}` - host macro (or direct DB name), which should be defined in host macros of Zabbix Web Interface. Its value should be present in _local config_ at DBList parameter (ZabbixServer.Zabbix1.DBList=**MYSQLDB1,ORADB1**).<br>
+`{$DSN}` - host macro (or direct DB name), which should be defined in host macros of Zabbix Web Interface. Its value should be present in [_local config_](https://github.com/vagabondan/DBforBIX/blob/master/dist/conf/config.properties) at DBList parameter (ZabbixServer.Zabbix1.DBList=**MYSQLDB1,ORADB1**).<br>
 4.3. Items with keys `.*DBforBIX.config` should be of type **Database monitor** and should contain _DBforBix_2.X-like_ **XML configuration in SQL query field**, e.g.:<br>
 Below is "dummy" example of SQL query field of usual Zabbix item which is also DBforBix configuration item for only single query and therefore have key _version.**DBforBIX.config**[_some stuff_,**MYSQLDB1**]_ with 2 parameters and has type of _dbmonitor_. SQL field should contain something like this:<br>
 
@@ -46,8 +46,9 @@ Let's consider this configuration in details:<br>
 we see 3 configuration elements here: _discovery, query, multiquery_<br>
 _discovery_ configuration element - returns data for Zabbix discovery item, contains 3 attributes:<br> 
 * _time="120"_ - defines checking (discovery) period in seconds,
-* _item="discovery.DBforBIX.config[instanceid,{$DSN}]"_ - Zabbix item key within current Zabbix host where the result of SQL statement should be returned
-**{$DSN} - stands for _Data Source Name_ is the ordinary Zabbix [host macro](https://www.zabbix.com/documentation/3.0/manual/config/macros/usermacros), which value (for example **ORADB1**) should be defined in [_local config_](https://github.com/vagabondan/DBforBIX/blob/master/dist/conf/config.properties) ()
+* _item="discovery.DBforBIX.config[instanceid,{$DSN}]"_ - Zabbix item key within current Zabbix host where the result of SQL statement should be returned<br>
+_{$DSN}_ - stands for _Data Source Name_ is the ordinary Zabbix [host macro](https://www.zabbix.com/documentation/3.0/manual/config/macros/usermacros), which value (for example **ORADB1**) should be defined in [_local config_](https://github.com/vagabondan/DBforBIX/blob/master/dist/conf/config.properties)
+* 
 
 See [Zabbix templates](https://github.com/vagabondan/DBforBIX/blob/master/zbx_templates/) for more examples. You should import it to your Zabbix Server Web interface first.
 
