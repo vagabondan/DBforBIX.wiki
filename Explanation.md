@@ -17,25 +17,26 @@ where <br>
 `<someid>` - some identifier (whatever you want), <br>
 `{$DSN}` - host macro (or direct DB name), which should be defined in host macros of Zabbix Web Interface. Its value should be present in _local config_ at DBList parameter (ZabbixServer.Zabbix1.DBList=**MYSQLDB1,ORADB1**).<br>
 4.3. Items with keys `.*DBforBIX.config` should be of type **Database monitor** and should contain _DBforBix_2.X-like_ **XML configuration in SQL query field**, e.g.:<br>
-Below is an example of SQL query field if Zabbix item which is DBforBix configuration item and therefore have key _mysql.version.**DBforBIX.config**[_stuff_,**MYSQLDB1**]_ with 2 parameters and has type of _dbmonitor_. SQL field should contain something like this:<br>
+Below is "dummy" example of SQL query field of usual Zabbix item which is also DBforBix configuration item for only single query and therefore have key _version.**DBforBIX.config**[_some stuff_,**MYSQLDB1**]_ with 2 parameters and has type of _dbmonitor_. SQL field should contain something like this:<br>
 
-`    <parms type="mysql" prefix="mysql.">`<br>
+`    <parms type="mysql" prefix="">`<br>
 `    <server>`<br>
 `        <query time="600" item="version.DBforBIX.config">SHOW VARIABLES LIKE "version"</query>`<br>
 `    </server>`<br>
 `    </parms>`<br>
 
-<br>or
+This is dummy because uses one query for only single item which is very inefficient. In practice you will use more complex DBforBIX configuration items. Some examples are shown below:
 <br>
-Below is an example of Zabbix discovery item that should have item key oracle.discovery.DB4bix.config[instanceid,{$DSN}]. Since it has DB4bix.config suffix, it is the DBforBix config item at the same time.
+Below is a real example of _Zabbix discovery item_ which is the _DBforBix config item_ at the same time. 
+Item key: _discovery.DBforBIX.config[instanceid,{$DSN}]_
 <br>
-`<parms type="oracle" prefix="oracle.">`<br>
+`<parms type="oracle" prefix="">`<br>
 `  <server>`<br>
-`    <discovery time="120" item="discovery.DB4bix.config[instanceid,{$DSN}]" names="INST_ID">select inst_id from gv$instance</discovery>`<br>
+`    <discovery time="120" item="discovery.DBforBIX.config[instanceid,{$DSN}]" names="INST_ID">select inst_id from gv$instance</discovery>`<br>
 `    <query time="60" item="stats[%1,%2]">SELECT inst_id, REPLACE(name,' ','_'), value FROM gv$sysstat WHERE name IN ('user I/O wait time','physical read total bytes','physical write total bytes','lob reads','lob writes','db block changes','db block gets','consistent gets','physical reads')</query>`<br>
 `  </server>`<br>
 `</parms>`<br>
-See imported Zabbix templates for details. 
+See [Zabbix templates](https://github.com/vagabondan/DBforBIX/blob/master/zbx_templates/) for more examples. You should import it to your Zabbix Server Web interface first.
 
 You can place in SQL field of DBforBix config item full XML config with root element - parms.
 You can make it so complex as you wish. DBforBix creates separate thread to serve every single config item to avoid mutual influence of different config items.
