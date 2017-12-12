@@ -1,22 +1,29 @@
 # Described below is the logic of DBforBix.
 
-1. Being started DBforBix finds file **config.properties** (_local config_) in _$BASEDIR/conf_ directory and reads it. 
+1. Being started DBforBix finds file **config.properties** (_local config_) in _$BASEDIR/conf_ directory and reads it. Example of configuration file you'll find [here](https://github.com/vagabondan/DBforBIX/blob/master/dist/conf/config.properties). File **config.properties** only describes for DBforBix how to get connected to Zabbix Servers and appropriate Databases that are to be monitored. Yes, **it contains credentials (login/passwords for DB monitoring users/schemas)** and hence should be kept in safe. It has no any SQL statements which are fully moved to Zabbix Web interface and should be configured through Zabbix Web interface only.
 2. DBforBix connects as Zabbix Proxy to Zabbix Servers described in _local config_. It uses Zabbix Proxy names defined there. Let's suppose you've defined **DBforBIX.Proxy.1** as its proxy name. You also should define exactly this name in appropriate Zabbix Web Interface as new Zabbix Proxy name and attach several hosts to it. _Hosts monitored through DBforBix represent Database Management Systems Instances (or Database instances or just Databases)_. The use of separate host for separate DB instance is a really good start to go.
 3. DBforBix requests full info about all hosts configured to be monitored through it (attached to appropriate Zabbix Proxy name, **DBforBIX.Proxy.1** in our example).
-4. Having received its configuration, DBforBix finds through enabled hosts items with keys ending with `.*DB4bix.config` (dot and star represent any symbols). You can specify any other config suffix in  DBforBix _local config_ as you wish (use syntax ).  This key have to have 2 parameters:<br> 
-`.*DB4bix.config[<someid>,{$DSN}]`
-<br>where <br>
-`<someid>` - some your identifier (whatever you want), <br>
-`{$DSN}` - macro (or direct DB name), which should be defined in host macros and it value should be present in local configuration file in DBList (ZabbixServer.Zabbix1.DBList=**MYSQLDB1,ORADB1**).<br>
-
-Items with keys `.*DB4bix.config` should be of type **Database monitor** and should contain DBforBix-like XML configuration in SQL query field, e.g.:<br>
-Below is an example of usual Zabbix item which should have key mysql.version.DB4bix.config and type dbmonitor. Since it has DB4bix.config suffix, it is the DBforBix config item at the same time.
+4. Having received its configuration, DBforBix should identify where its SQL requests configuration is. To do so, DBforBix finds items with special suffix in keys. 
+4.1. This suffix should be defined in **config.properties**. Use the following syntax<br>
+`ZabbixServer.Zabbix1.ConfigSuffix=DBforBIX.config`,<br>
+where<br>
+`ZabbixServer` - fixed keyword,<br>
+`Zabbix1` - internal name of separate Zabbix Server (you can use your own name),<br>
+`ConfigSuffix` - fixed keyword/parameter,<br>
+`DBforBIX.config` - item keys suffix that DBforBix will be looking for (you can define your own suffix per each Zabbix Server instance, _but I recommend you to choose and use everywhere some standard one_). **It is case sensitive!**
+4.2. So, DBforBix looks through enabled hosts items with keys ending with `.*DBforBIX.config` (dot and star represent any symbols). Such keys should have 2 parameters:<br> 
+`.*DBforBIX.config[<someid>,{$DSN}]`<br>
+where <br>
+`<someid>` - some identifier (whatever you want), <br>
+`{$DSN}` - host macro (or direct DB name), which should be defined in host macros of Zabbix Web Interface. Its value should be present in _local config_ at DBList parameter (ZabbixServer.Zabbix1.DBList=**MYSQLDB1,ORADB1**).<br>
+4.3. Items with keys `.*DBforBIX.config` should be of type **Database monitor** and should contain _DBforBix_2.X-like_ **XML configuration in SQL query field**, e.g.:<br>
+Below is an example of SQL query field if Zabbix item which is DBforBix configuration item and therefore have key _mysql.version.**DBforBIX.config**[_stuff_,**MYSQLDB1**]_ with 2 parameters and has type of _dbmonitor_. SQL field should contain something like this:
 <br>
-`  <parms type="mysql" prefix="mysql.">`<br>
-` 	<server>`<br>
-` 		<query time="600" item="version.DB4bix.config">SHOW VARIABLES LIKE "version"</query>`<br>
-` 	</server>`<br>
-`     </parms>`
+`<parms type="mysql" prefix="mysql.">`<br>
+  `<server>`<br>
+  `<query time="600" item="version.DBforBIX.config">SHOW VARIABLES LIKE "version"</query>`<br>
+  `</server>`<br>
+`</parms>`
 <br>or
 <br>
 Below is an example of Zabbix discovery item that should have item key oracle.discovery.DB4bix.config[instanceid,{$DSN}]. Since it has DB4bix.config suffix, it is the DBforBix config item at the same time.
