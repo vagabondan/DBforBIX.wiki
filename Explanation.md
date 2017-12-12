@@ -23,10 +23,10 @@ where <br>
 ### Dummy example
 Below is "dummy" example of SQL query field of usual Zabbix item which is also DBforBix configuration item for only single query and therefore have key _version.**DBforBIX.config**[_some stuff_,**MYSQLDB1**]_ with 2 parameters and has type of _dbmonitor_. SQL field should contain something like this:<br>
 
-`    <parms type="mysql" prefix="">`<br>
-`    <server>`<br>
-`        <query time="600" item="version.DBforBIX.config">SHOW VARIABLES LIKE "version"</query>`<br>
-`    </server>`<br>
+`    <parms type="mysql" prefix="">`
+`    <server>`<br><br>
+`        <query time="600" item="version.DBforBIX.config">SHOW VARIABLES LIKE "version"</query>`<br><br>
+`    </server>`
 `    </parms>`<br>
 
 This is dummy because uses one query for only single item which is very inefficient. In practice you will use more complex DBforBIX configuration items. Some examples are shown below:
@@ -36,17 +36,16 @@ This is dummy because uses one query for only single item which is very ineffici
 Below is a real example of _Zabbix discovery item_ which is the _DBforBix config item_ at the same time. 
 Item key: _discovery.DBforBIX.config[instanceid,{$DSN}]_
 <br>
-`<parms type="oracle" prefix="">`<br>
-`  <server>`<br>
-`    <discovery time="120" item="discovery.DBforBIX.config[instanceid,{$DSN}]" names="INST_ID">select inst_id from gv$instance</discovery>`<br>
-`    <query time="60" item="stats[%1,%2]">SELECT inst_id, REPLACE(name,' ','_'), value FROM gv$sysstat WHERE name IN ('user I/O wait time','physical read total bytes','physical write total bytes','lob reads','lob writes','db block changes','db block gets','consistent gets','physical reads')</query>`<br>
+`<parms type="oracle" prefix="">``  <server>`<br><br>
+`    <discovery time="120" item="discovery.DBforBIX.config[instanceid,{$DSN}]" names="INST_ID">select inst_id from gv$instance</discovery>`<br><br>
+`    <query time="60" item="stats[%1,%2]">SELECT inst_id, REPLACE(name,' ','_'), value FROM gv$sysstat WHERE name IN ('user I/O wait time','physical read total bytes','physical write total bytes','lob reads','lob writes','db block changes','db block gets','consistent gets','physical reads')</query>`<br><br>
 `    <multiquery time="60" items="zabbixsessionioread[%1]|zabbixsessioniowrite[%1]" nodata="none" type="column">
 	select ash.inst_id, sum((DELTA_READ_IO_BYTES/(DELTA_TIME/1000000))/60), sum((DELTA_WRITE_IO_BYTES/(DELTA_TIME/1000000))/60)
 	from GV$ACTIVE_SESSION_HISTORY ash 
 	JOIN dba_users u on username=upper('{$DB_USER}') 
 	where sample_time &gt; sysdate - 1/24/60 and u.user_id=ash.USER_ID group by ash.inst_id
-	</multiquery>`<br>
-`  </server>`<br>
+	</multiquery>`<br><br>
+`  </server>`
 `</parms>`<br>
 Let's consider this configuration in details:<br>
 we see 3 configuration elements here: _discovery, query, multiquery_<br>
