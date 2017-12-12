@@ -1,6 +1,9 @@
+# Described below is the logic of DBforBix.
+
 1. Being started DBforBix finds file **config.properties** (_local config_) in _$BASEDIR/conf_ directory and reads it. 
-2. DBforBix connects as Zabbix Proxy to Zabbix Servers described in config. It uses Zabbix Proxy names defined inside _local config_. Let's suppose you defined **DBforBIX.Proxy.1** as its proxy name. You also should define exactly this name in Zabbix Web Interface as new Zabbix Proxy name and attach several hosts to it. _Hosts monitored through DBforBix represent Database Management Systems Instances (or Database instances or just Databases)_. The use of separate host for separate DB instance is a really good start to go.
-3. Requests full info about all hosts athat are configured to be monitored through ,  and finds enabled hosts with item keys ending with `.*DB4bix.config` (dot and star here represent any symbols). You can specify any other config suffix in local DBforBix config as you wish.  This key have to have 2 parameters:<br> 
+2. DBforBix connects as Zabbix Proxy to Zabbix Servers described in _local config_. It uses Zabbix Proxy names defined there. Let's suppose you've defined **DBforBIX.Proxy.1** as its proxy name. You also should define exactly this name in appropriate Zabbix Web Interface as new Zabbix Proxy name and attach several hosts to it. _Hosts monitored through DBforBix represent Database Management Systems Instances (or Database instances or just Databases)_. The use of separate host for separate DB instance is a really good start to go.
+3. DBforBix requests full info about all hosts configured to be monitored through it (attached to appropriate Zabbix Proxy name, **DBforBIX.Proxy.1** in our example).
+4. Having received its configuration, DBforBix finds through enabled hosts items with keys ending with `.*DB4bix.config` (dot and star represent any symbols). You can specify any other config suffix in  DBforBix _local config_ as you wish (use syntax ).  This key have to have 2 parameters:<br> 
 `.*DB4bix.config[<someid>,{$DSN}]`
 <br>where <br>
 `<someid>` - some your identifier (whatever you want), <br>
