@@ -69,13 +69,24 @@ SELECT inst_id, REPLACE(name,' ','_'), value FROM gv$sysstat WHERE name IN ('use
 Query is element returning only one column interpreted as value. One column but no limit on number of rows. You should fully understand its simple syntax before make a step to more complicated multiquery. Let's look at it closer:
 * _time="60"_ - attribute which we are familiar with from above discovery consideration - check period in seconds,
 * _item="stats[**%1,%2**]"_ - this is the DBforBix representaion of item keys template. Item keys instantiated from this template by DBforBix will be returned to Zabbix Server in single bulk request in the form of JSON. It rather differs in syntax from Zabbix's item prototypes, but nevertheless should ideally fully coincide with set of item keys created in Zabbix. <br>
-### % - syntax
+### %X - syntax
 So, what does **%1, %2** syntax mean? They simply represent column numbers in appropriate select. Have a look:<br>
-`    SELECT inst_id, REPLACE(name,' ','_'), value FROM...` 
-returns 3 columns, but query returns only one column. Which one? **THE LAST**. What does DBforBix do with other 2 columns? Well, 
+`    SELECT inst_id, REPLACE(name,' ','_'), value FROM...` <br>
+returns 3 columns, but query returns only one column. Which one? **THE LAST**. What does DBforBix do with other 2 columns? <br>
+
+Well, 
 * the value from the 1-st column (%1) goes to the first parameter of the resulting item key (stats[%1,...)
-* the value from the 2-nd column (%2) goes to the second parameter of the resulting item key (stats[..., %2])
-For example, 
+* the value from the 2-nd column (%2) goes to the second parameter of the resulting item key (stats[...,%2])<br>
+
+For example, suppose select above returned 2 rows:<br>
+* 4, physical_reads, 10241024
+* 3, consistent_gets, 258<br>
+
+Given its template (stats[%1,%2]) DBforBix generates from one select two items with the following keys and values:
+* stats[4,physical_reads] = 10241024
+* stats[3,consistent_gets] = 258<br>
+
+and returns those pairs (key:value) in JSON representation to Zabbix Server, which should already have items existing on current host with keys _stats[4,physical_reads]_ and _stats[3,consistent_gets]_. In case these item keys doesn't exist appropriate values will be dropped by Zabbix Server.<br>
 
 
 
