@@ -86,7 +86,12 @@ Given its template (stats[%1,%2]) DBforBix generates from one select two items w
 * stats[4,physical_reads] = 10241024
 * stats[3,consistent_gets] = 258<br>
 
-and returns those pairs (key:value) in JSON representation to Zabbix Server, which should already have items existing on current host with keys _stats[4,physical_reads]_ and _stats[3,consistent_gets]_. In case these item keys doesn't exist appropriate values will be dropped by Zabbix Server.<br>
+and returns those pairs (key:value) in JSON representation to Zabbix Server, which should already have items existing on current host with keys _stats[4,physical_reads]_ and _stats[3,consistent_gets]_. In case these item keys doesn't exist, appropriate values will be dropped by Zabbix Server.<br>
+
+### How may appropriate items appear in Zabbix Server?
+Two options:<br>
+1. Manually, by hands<br>
+2. Using Zabbix discovery mechanism<br>
 
 
 
