@@ -91,7 +91,10 @@ and returns those pairs (key:value) in JSON representation to Zabbix Server, whi
 ### How may appropriate items appear in Zabbix Server?
 Two options:<br>
 1. Manually, by hands<br>
-2. Using Zabbix discovery mechanism<br>
+2. Using Zabbix discovery mechanism. We'll consider it in details a bit later because **Real example** uses LLD for items auto creation<br>
+
+## Multiquery
+
 
 
 
