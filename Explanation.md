@@ -46,8 +46,8 @@ Let's consider this configuration in details:<br>
 we see 3 configuration elements here: _discovery, query, multiquery_<br>
 _discovery_ configuration element - returns data for Zabbix discovery item, contains 3 attributes:<br> 
 * _time="120"_ - defines checking (discovery) period in seconds,
-* _item="discovery.DBforBIX.config[instanceid,{$DSN}]"_ - item key where the result of SQL statement should be returned
-**{$DSN} - stands for _Data Source Name_ is the ordinary Zabbix [host macro](https://www.zabbix.com/documentation/3.0/manual/config/macros/usermacros), which value (for example _ORADB1_) should be defined in _local config_ ()
+* _item="discovery.DBforBIX.config[instanceid,{$DSN}]"_ - Zabbix item key within current Zabbix host where the result of SQL statement should be returned
+**{$DSN} - stands for _Data Source Name_ is the ordinary Zabbix [host macro](https://www.zabbix.com/documentation/3.0/manual/config/macros/usermacros), which value (for example **ORADB1**) should be defined in [_local config_](https://github.com/vagabondan/DBforBIX/blob/master/dist/conf/config.properties) ()
 
 See [Zabbix templates](https://github.com/vagabondan/DBforBIX/blob/master/zbx_templates/) for more examples. You should import it to your Zabbix Server Web interface first.
 
