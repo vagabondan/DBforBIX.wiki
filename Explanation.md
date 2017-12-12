@@ -36,9 +36,14 @@ This is dummy because uses one query for only single item which is very ineffici
 Below is a real example of _Zabbix discovery item_ which is the _DBforBix config item_ at the same time. 
 Item key: _discovery.DBforBIX.config[instanceid,{$DSN}]_
 <br>
-`<parms type="oracle" prefix="">``  <server>`<br><br>
-`    <discovery time="120" item="discovery.DBforBIX.config[instanceid,{$DSN}]" names="INST_ID">select inst_id from gv$instance</discovery>`<br><br>
-`    <query time="60" item="stats[%1,%2]">SELECT inst_id, REPLACE(name,' ','_'), value FROM gv$sysstat WHERE name IN ('user I/O wait time','physical read total bytes','physical write total bytes','lob reads','lob writes','db block changes','db block gets','consistent gets','physical reads')</query>`<br><br>
+`<parms type="oracle" prefix="">`
+`  <server>`<br><br>
+`    <discovery time="120" item="discovery.DBforBIX.config[instanceid,{$DSN}]" names="INST_ID">
+select inst_id from gv$instance
+</discovery>`<br><br>
+`    <query time="60" item="stats[%1,%2]">
+SELECT inst_id, REPLACE(name,' ','_'), value FROM gv$sysstat WHERE name IN ('user I/O wait time','physical read total bytes','physical write total bytes','lob reads','lob writes','db block changes','db block gets','consistent gets','physical reads')
+</query>`<br><br>
 `    <multiquery time="60" items="zabbixsessionioread[%1]|zabbixsessioniowrite[%1]" nodata="none" type="column">
 	select ash.inst_id, sum((DELTA_READ_IO_BYTES/(DELTA_TIME/1000000))/60), sum((DELTA_WRITE_IO_BYTES/(DELTA_TIME/1000000))/60)
 	from GV$ACTIVE_SESSION_HISTORY ash 
