@@ -17,6 +17,9 @@ where <br>
 `<someid>` - some identifier (whatever you want), <br>
 `{$DSN}` - host macro (or direct DB name), which should be defined in host macros of Zabbix Web Interface. Its value should be present in [_local config_](https://github.com/vagabondan/DBforBIX/blob/master/dist/conf/config.properties) at DBList parameter (ZabbixServer.Zabbix1.DBList=**MYSQLDB1,ORADB1**).<br>
 4.3. Items with keys `.*DBforBIX.config` should be of type **Database monitor** and should contain _DBforBix_2.X-like_ **XML configuration in SQL query field**, e.g.:<br>
+
+
+## Few examples
 Below is "dummy" example of SQL query field of usual Zabbix item which is also DBforBix configuration item for only single query and therefore have key _version.**DBforBIX.config**[_some stuff_,**MYSQLDB1**]_ with 2 parameters and has type of _dbmonitor_. SQL field should contain something like this:<br>
 
 `    <parms type="mysql" prefix="">`<br>
