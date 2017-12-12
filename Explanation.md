@@ -62,6 +62,23 @@ _discovery_ configuration element returning data for Zabbix discovery item, cont
 * _item="discovery.DBforBIX.config[instanceid,{$DSN}]"_ - Zabbix item key within current Zabbix host where the result of SQL statement should be returned, where _{$DSN}_ - stands for _Data Source Name_ is the ordinary Zabbix [host macro](https://www.zabbix.com/documentation/3.0/manual/config/macros/usermacros), which value (for example **ORADB1**) should be defined in [_local config_](https://github.com/vagabondan/DBforBIX/blob/master/dist/conf/config.properties)
 * _names="INST_ID"_ - defines list of LLD macros names separated by vertical dash "|" returning by select. Select should return excatly the same number of columns, which is present in list of _names_ attribute. Each returning row should be unique otherwise Zabbix Server will notify you about multiple identical macros values.
 
+## Query
+`    <query time="60" item="stats[%1,%2]">
+SELECT inst_id, REPLACE(name,' ','_'), value FROM gv$sysstat WHERE name IN ('user I/O wait time','physical read total bytes','physical write total bytes','lob reads','lob writes','db block changes','db block gets','consistent gets','physical reads')
+</query>`<br><br>
+Query is element returning only one column interpreted as value. One column but no limit on number of rows. You should fully understand its simple syntax before make a step to more complicated multiquery. Let's look at it closer:
+* _time="60"_ - attribute which we are familiar with from above discovery consideration - check period in seconds,
+* _item="stats[**%1,%2**]"_ - this is the DBforBix representaion of item keys template. Item keys instantiated from this template by DBforBix will be returned to Zabbix Server in single bulk request in the form of JSON. It rather differs in syntax from Zabbix's item prototypes, but nevertheless should ideally fully coincide with set of item keys created in Zabbix. <br>
+### % - syntax
+So, what does **%1, %2** syntax mean? They simply represent column numbers in appropriate select. Have a look:<br>
+`    SELECT inst_id, REPLACE(name,' ','_'), value FROM...` 
+returns 3 columns, but query returns only one column. Which one? **THE LAST**. What does DBforBix do with other 2 columns? Well, 
+* the value from the 1-st column (%1) goes to the first parameter of the resulting item key (stats[%1,...)
+* the value from the 2-nd column (%2) goes to the second parameter of the resulting item key (stats[..., %2])
+For example, 
+
+
+
 See [Zabbix templates](https://github.com/vagabondan/DBforBIX/blob/master/zbx_templates/) for more examples. You should import it to your Zabbix Server Web interface first.
 
 
