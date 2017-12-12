@@ -20,6 +20,7 @@ where <br>
 
 
 ## Few examples
+### Dummy example
 Below is "dummy" example of SQL query field of usual Zabbix item which is also DBforBix configuration item for only single query and therefore have key _version.**DBforBIX.config**[_some stuff_,**MYSQLDB1**]_ with 2 parameters and has type of _dbmonitor_. SQL field should contain something like this:<br>
 
 `    <parms type="mysql" prefix="">`<br>
@@ -30,6 +31,8 @@ Below is "dummy" example of SQL query field of usual Zabbix item which is also D
 
 This is dummy because uses one query for only single item which is very inefficient. In practice you will use more complex DBforBIX configuration items. Some examples are shown below:
 <br>
+
+### Real example
 Below is a real example of _Zabbix discovery item_ which is the _DBforBix config item_ at the same time. 
 Item key: _discovery.DBforBIX.config[instanceid,{$DSN}]_
 <br>
