@@ -37,6 +37,7 @@ Item key: _discovery.DBforBIX.config[instanceid,{$DSN}]_
 `  </server>`<br>
 `</parms>`<br>
 See [Zabbix templates](https://github.com/vagabondan/DBforBIX/blob/master/zbx_templates/) for more examples. You should import it to your Zabbix Server Web interface first.
+Full syntax of _DBforBix_2.X-like_ configuration you can get from here.
 
 You can place in SQL field of DBforBix config item full XML config with root element - parms.
 You can make it so complex as you wish. DBforBix creates separate thread to serve every single config item to avoid mutual influence of different config items.
