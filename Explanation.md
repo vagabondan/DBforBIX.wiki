@@ -94,8 +94,40 @@ Two options:<br>
 2. Using Zabbix discovery mechanism. We'll consider it in details a bit later because **Real example** uses LLD for items auto creation<br>
 
 ## Multiquery
+If you read **Query** section carefully this one should be simple for you.<br>
+First of all, multiquery can be one of two types (use **type** attribute):
+* list
+* column<br>
 
+Type _list_ is rather dummy and not very useful in practice (maybe I'll decsribe it later). It just allows you to filter by keys several rows from two column select where first column is kyes column and and the second one contains values.<br>
 
+Multiquery of type **column** is opposite - is very useful and powerful instrument. _Query_ is just the _particular case_ of **multiquery of type column**.
+Have a look:<br>
+`    <multiquery time="60" items="zabbixsessionioread[%1]|zabbixsessioniowrite[%1]" nodata="none" type="column">
+	select ash.inst_id, sum((DELTA_READ_IO_BYTES/(DELTA_TIME/1000000))/60), sum((DELTA_WRITE_IO_BYTES/(DELTA_TIME/1000000))/60)
+	from GV$ACTIVE_SESSION_HISTORY ash 
+	JOIN dba_users u on username=upper('{$DB_USER}') 
+	where sample_time &gt; sysdate - 1/24/60 and u.user_id=ash.USER_ID group by ash.inst_id
+	</multiquery>`<br><br>
+
+There are only one major difference in syntax from _query_:
+* _items="zabbixsessionioread[%1]|zabbixsessioniowrite[%1]"_ - you can list several columns in attribute _items_ separated by vertical dash "|" which means that you can return as many columns as you wish per single select, i.e. download to Zabbix whole tables per one single select! It's rather cool, isn't it?<br>
+
+### How it works?
+We select several columns (ellipsis are used for brevity) - 3 columns here:<br>
+`select ash.inst_id, sum(...), sum(...)	from`<br>
+* 1-st column is used for construct right item keys (...[%1]) by analogy with _query_
+* last item key in _items_ list _zabbixsessioniowrite[%1]_ corresponds to last return column
+* previuous item key - previous column and so forth <br>
+
+If select returns more columns than DBforBix template consumes then redundant columns will be ignored. Of course you can return as many "utility/item-construction" columns as you want and reference them appropriately: %2, %3 and so on.
+
+### Example
+Let's assume the select in view has returned 2 rows with following values:
+*
+*
+
+Then ...
 
 
 See [Zabbix templates](https://github.com/vagabondan/DBforBIX/blob/master/zbx_templates/) for more examples. You should import it to your Zabbix Server Web interface first.
