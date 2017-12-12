@@ -44,11 +44,13 @@ Item key: _discovery.DBforBIX.config[instanceid,{$DSN}]_
 `</parms>`<br>
 Let's consider this configuration in details:<br>
 we see 3 configuration elements here: _discovery, query, multiquery_<br>
-_discovery_ configuration element - returns data for Zabbix discovery item, contains 3 attributes:<br> 
+
+## Discovery
+`    <discovery time="120" item="discovery.DBforBIX.config[instanceid,{$DSN}]" names="INST_ID">select inst_id from gv$instance</discovery>`
+_discovery_ configuration element returning data for Zabbix discovery item, contains 3 attributes:<br> 
 * _time="120"_ - defines checking (discovery) period in seconds,
-* _item="discovery.DBforBIX.config[instanceid,{$DSN}]"_ - Zabbix item key within current Zabbix host where the result of SQL statement should be returned<br>
-_{$DSN}_ - stands for _Data Source Name_ is the ordinary Zabbix [host macro](https://www.zabbix.com/documentation/3.0/manual/config/macros/usermacros), which value (for example **ORADB1**) should be defined in [_local config_](https://github.com/vagabondan/DBforBIX/blob/master/dist/conf/config.properties)
-* 
+* _item="discovery.DBforBIX.config[instanceid,{$DSN}]"_ - Zabbix item key within current Zabbix host where the result of SQL statement should be returned, where _{$DSN}_ - stands for _Data Source Name_ is the ordinary Zabbix [host macro](https://www.zabbix.com/documentation/3.0/manual/config/macros/usermacros), which value (for example **ORADB1**) should be defined in [_local config_](https://github.com/vagabondan/DBforBIX/blob/master/dist/conf/config.properties)
+* _names="INST_ID"_ - defines list of LLD macros names separated by vertical dash "|" returning by select. Select should return excatly the same number of columns, which is present in list of _names_ attribute. Each returning row should be unique otherwise Zabbix Server will notify you about multiple identical macros values.
 
 See [Zabbix templates](https://github.com/vagabondan/DBforBIX/blob/master/zbx_templates/) for more examples. You should import it to your Zabbix Server Web interface first.
 
