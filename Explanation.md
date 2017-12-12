@@ -34,10 +34,23 @@ Item key: _discovery.DBforBIX.config[instanceid,{$DSN}]_
 `  <server>`<br>
 `    <discovery time="120" item="discovery.DBforBIX.config[instanceid,{$DSN}]" names="INST_ID">select inst_id from gv$instance</discovery>`<br>
 `    <query time="60" item="stats[%1,%2]">SELECT inst_id, REPLACE(name,' ','_'), value FROM gv$sysstat WHERE name IN ('user I/O wait time','physical read total bytes','physical write total bytes','lob reads','lob writes','db block changes','db block gets','consistent gets','physical reads')</query>`<br>
+`    <multiquery time="60" items="zabbixsessionioread[%1]|zabbixsessioniowrite[%1]" nodata="none" type="column">
+	select ash.inst_id, sum((DELTA_READ_IO_BYTES/(DELTA_TIME/1000000))/60), sum((DELTA_WRITE_IO_BYTES/(DELTA_TIME/1000000))/60)
+	from GV$ACTIVE_SESSION_HISTORY ash 
+	JOIN dba_users u on username=upper('{$DB_USER}') 
+	where sample_time &gt; sysdate - 1/24/60 and u.user_id=ash.USER_ID group by ash.inst_id
+	</multiquery>`<br>
 `  </server>`<br>
 `</parms>`<br>
+Let's consider this configuration in details:<br>
+we see 3 configuration elements here: _discovery, query, multiquery_<br>
+_discovery_ configuration element - returns data for Zabbix discovery item, contains 3 attributes:<br> 
+* _time="120"_ - defines checking (discovery) period in seconds,
+* _item="discovery.DBforBIX.config[instanceid,{$DSN}]"_ - item key where the result of SQL statement should be returned
+**{$DSN} - stands for _Data Source Name_ is the ordinary Zabbix [host macro](https://www.zabbix.com/documentation/3.0/manual/config/macros/usermacros), which value (for example _ORADB1_) should be defined in _local config_ ()
+
 See [Zabbix templates](https://github.com/vagabondan/DBforBIX/blob/master/zbx_templates/) for more examples. You should import it to your Zabbix Server Web interface first.
-Full syntax of _DBforBix_2.X-like_ configuration you can get from here.
+
 
 You can place in SQL field of DBforBix config item full XML config with root element - parms.
 You can make it so complex as you wish. DBforBix creates separate thread to serve every single config item to avoid mutual influence of different config items.
